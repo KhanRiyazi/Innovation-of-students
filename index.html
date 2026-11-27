@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Innovation Project | Student Innovation Portal – STEM/STEAM Lab</title>
+<meta name="description" content="Student innovation portal aligned with NEP 2020 STEM/STEAM learning. Mentor: Rizwan Ali.">
+<style>
+:root{--navy:#0b2a5b;--blue:#1a73e8;--bg:#f4f6fa;--card:#fff;--ink:#202124;--mut:#5f6368;--line:#dadce0;--soft:#e8f0fe;--ok:#137333;--fs:16px}
+body.hc{--bg:#000;--card:#000;--ink:#fff;--mut:#ffe600;--line:#fff;--soft:#111;--blue:#ffe600;--navy:#000;--ok:#7CFC00}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:var(--blue)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:9}
+.util{background:var(--navy);color:#fff;font-size:.8rem;padding:6px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.util button{background:transparent;border:1px solid #fff;color:#fff;border-radius:4px;padding:2px 8px;margin-left:4px;cursor:pointer}
+.tri{height:5px;background:linear-gradient(90deg,#ff9933 33%,#fff 33% 66%,#138808 66%)}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px}
+.wrap{max-width:980px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:64px;height:64px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--mut);text-align:center;overflow:hidden}
+.logo img{max-width:100%;max-height:100%}
+.brand h1{font-size:1.25rem;margin:0;color:var(--navy)}body.hc .brand h1{color:#ffe600}
+.brand p{margin:0;color:var(--mut);font-size:.85rem}
+nav{background:var(--navy)}nav .wrap{display:flex;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:12px 16px;font-size:.9rem}nav a:hover,nav a:focus{background:rgba(255,255,255,.15)}
+.hero{background:var(--card);border-bottom:1px solid var(--line);padding:28px 16px}
+.hero h2{font-size:1.7rem;margin:0 0 6px;color:var(--navy)}body.hc .hero h2{color:#ffe600}
+.hero p{color:var(--mut);max-width:720px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--soft);padding:4px 12px;border-radius:16px;font-size:.8rem}
+.cta{display:inline-block;margin-top:14px;background:var(--blue);color:#fff;padding:10px 22px;border-radius:4px;text-decoration:none;font-weight:bold}body.hc .cta{color:#000}
+.partners{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.partners b{font-size:.8rem;color:var(--mut)}.partners .logo{width:110px;height:48px}
+.notice{background:#fff8e1;color:#5f4300;border-left:4px solid #f9ab00;padding:10px 14px;font-size:.85rem;margin:16px auto}
+main{padding:0 16px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:16px}
+h2.st{font-size:1.05rem;margin:0 0 4px;color:var(--navy)}body.hc h2.st{color:#ffe600}
+.section h2{font-size:1.05rem;margin:0 0 4px;color:var(--navy)}body.hc .section h2{color:#ffe600}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:.9rem}
+input,textarea,select{width:100%;padding:11px;border:1px solid #80868b;border-radius:4px;font:inherit;background:var(--card);color:var(--ink)}
+input:focus,textarea:focus,select:focus,button:focus{outline:3px solid var(--blue);outline-offset:1px}
+textarea{min-height:68px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.checks label{font-weight:normal;margin:0;display:flex;gap:8px}.checks input{width:auto}
+button{border:0;padding:11px 22px;border-radius:4px;font-weight:bold;cursor:pointer;margin:5px;font:inherit;font-weight:bold}
+.p{background:var(--blue);color:#fff}body.hc .p{color:#000}.s{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.actions{text-align:center;margin:20px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.step{padding:5px 11px;border-radius:16px;background:var(--soft);font-size:.78rem}.step.on{background:var(--navy);color:#fff;font-weight:bold}
+.msg{padding:12px;border-radius:4px;margin-top:14px;display:none;text-align:center}
+.msg.ok{display:block;background:var(--soft);color:var(--ok);font-weight:bold}.msg.err{display:block;background:#fce8e6;color:#a50e0e}
+.sub{color:var(--mut)}.hp{position:absolute;left:-9999px}
+.help{margin-top:16px}
+footer{background:var(--navy);color:#fff;padding:20px 16px;font-size:.85rem}footer a{color:#fff}
+@media(max-width:640px){.grid,.checks{grid-template-columns:1fr}.hero h2{font-size:1.35rem}}
+@media print{.util,nav,.hero,.notice,.actions,#track,.help,footer,.tri{display:none}body{background:#fff;color:#000}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#apply">Skip to main content</a>
+<div class="util"><span>STEM / STEAM Lab · Aligned with National Education Policy (NEP) 2020</span>
+<span>Text size: <button onclick="fs(-1)" aria-label="Decrease text size">A−</button><button onclick="fs(0)" aria-label="Normal text size">A</button><button onclick="fs(1)" aria-label="Increase text size">A+</button><button onclick="document.body.classList.toggle('hc')">Contrast</button></span></div>
+<div class="tri"></div>
+<header class="top"><div class="wrap brand">
+<div class="logo" id="logoA">Logo<br>slot</div>
+<div style="flex:1;min-width:220px"><h1>Student Innovation Project Portal<br><span style="font-size:.95rem">छात्र नवाचार परियोजना पोर्टल</span></h1><p>STEM / STEAM Project Based Learning · Class to National Level pathway</p></div>
+<div class="logo" id="logoB">Partner<br>logo slot</div>
+</div></header>
+<nav aria-label="Main"><div class="wrap"><a href="#home">Home</a><a href="#apply">Submit Project</a><a href="#track">Track Status</a><a href="#guide">NEP Guidelines</a><a href="#contact">Contact Mentor</a></div></nav>
+
+<section class="hero" id="home"><div class="wrap">
+<h2>From Classroom Idea to National Innovation</h2>
+<p>Every student can find a real-world problem, design a solution, build a prototype and grow it step by step: School → Block/District → State → National level.</p>
+<p>हर विद्यार्थी अपने आसपास की समस्या पहचानकर, अपना प्रोजेक्ट बनाकर राष्ट्रीय स्तर तक पहुँच सकता है।</p>
+<div class="chips"><span class="chip">Experiential Learning</span><span class="chip">Critical Thinking</span><span class="chip">Creativity</span><span class="chip">Computational Thinking</span><span class="chip">Vocational Skills</span><span class="chip">Local Context</span></div>
+<a class="cta" href="#apply">Submit My Project</a>
+<div class="ladder" id="ladderTop"></div>
+<div class="partners"><b>Mentor:</b> Rizwan Ali, STEM Trainer · <a href="https://khanriyazi.in" target="_blank" rel="noopener">khanriyazi.in</a>
+<b style="margin-left:auto">Supported by / Working with:</b><div class="logo" id="logoC">Logo<br>slot</div><div class="logo" id="logoD">Logo<br>slot</div></div>
+</div></section>
+
+<main class="wrap">
+<div class="notice" role="note"><b>Notice:</b> This is a school-level student mentoring portal. It is not an official website of the Government of India or any organisation shown here. Project stages above School level are confirmed by the mentor/teacher only after verification.</div>
+
+<div id="apply"></div>
+<form id="f" autocomplete="off">
+<input class="hp" name="website" tabindex="-1" aria-hidden="true">
+
+<section class="section card"><h2>1. Student Information</h2>
+<div class="grid">
+<div><label>Student Name *</label><input name="name" required placeholder="अपना नाम लिखें"></div>
+<div><label>Class</label><input name="cls" placeholder="कक्षा"></div>
+<div><label>School Name</label><input name="school" placeholder="विद्यालय का नाम"></div>
+<div><label>Project Date</label><input type="date" name="date"></div>
+</div></section>
+
+<section class="section card"><h2>2. Discover — मेरी समस्या</h2>
+<label>आपने अपने आसपास कौन-सी समस्या देखी? *</label><textarea name="problem" required placeholder="अपनी समस्या अपने शब्दों में लिखें"></textarea>
+<label>यह समस्या कहाँ देखने को मिली?</label><input name="where" placeholder="घर / स्कूल / गाँव / समाज">
+<label>इससे कौन प्रभावित होता है?</label><textarea name="affected" placeholder="कौन और कैसे प्रभावित होता है?"></textarea></section>
+
+<section class="section card"><h2>3. Imagine — मेरा विचार</h2>
+<label>इस समस्या का समाधान क्या हो सकता है? *</label><textarea name="idea" required placeholder="अपना विचार लिखें"></textarea>
+<label>आपका विचार दूसरे समाधानों से कैसे अलग या बेहतर हो सकता है?</label><textarea name="better" placeholder="जो जानकारी अभी उपलब्ध है, उसके आधार पर लिखें"></textarea>
+<label>अपने मॉडल का नाम</label><input name="pname" placeholder="Project Name"></section>
+
+<section class="section card"><h2>4. Design — मेरा डिजाइन</h2>
+<label>मेरा मॉडल कैसे काम करेगा?</label><textarea name="how" placeholder="काम करने का तरीका समझाएँ"></textarea>
+<label>आवश्यक सामग्री और उपकरण</label><textarea name="materials" placeholder="Cardboard, LED, Sensor, Motor, Coding आदि"></textarea>
+<label>अपने मॉडल का डिजाइन समझाएँ</label><textarea name="design" style="min-height:90px" placeholder="डिजाइन लिखें या अलग कागज पर चित्र संलग्न करें"></textarea></section>
+
+<section class="section card"><h2>5. Build — Hands-on Project</h2>
+<label>सबसे पहले मैं कौन-सा छोटा मॉडल बनाऊँगा/बनाऊँगी?</label><textarea name="prototype" placeholder="पहला Prototype"></textarea>
+<label>मुझे किस सहायता या कौशल की आवश्यकता है?</label><textarea name="help" placeholder="Teacher, Mentor, Tools, Coding आदि"></textarea></section>
+
+<section class="section card"><h2>6. Test & Improve — परीक्षण और सुधार</h2>
+<label>मैं परीक्षण कैसे करूँगा/करूँगी?</label><textarea name="testplan" placeholder="Testing Plan"></textarea>
+<label>परीक्षण का वास्तविक परिणाम</label><textarea name="testresult" placeholder="क्या काम किया? क्या नहीं किया?"></textarea>
+<label>मैं क्या सुधार करूँगा/करूँगी?</label><textarea name="improve" placeholder="Next Improvement"></textarea></section>
+
+<section class="section card"><h2>7. Team Formation — हमारी टीम</h2>
+<label>क्या किसी अन्य विद्यार्थी का विचार आपसे मिलता-जुलता है?</label>
+<select name="similar"><option value="">चुनें</option><option>हाँ</option><option>नहीं</option><option>अभी पता नहीं</option></select>
+<label>Team Members</label><textarea name="team" placeholder="टीम बनने के बाद सदस्यों के नाम"></textarea>
+<label>इस प्रोजेक्ट में मेरा योगदान</label><textarea name="contribution" placeholder="Research / Design / Coding / Building / Testing"></textarea></section>
+
+<section class="section card"><h2>8. NEP 2020 • Skills & Goals</h2>
+<label>प्रोजेक्ट का क्षेत्र (Domain)</label>
+<select name="domain"><option value="">चुनें</option><option>Science</option><option>Technology / Coding</option><option>Engineering / Robotics</option><option>Arts / Design (STEAM)</option><option>Mathematics</option><option>Environment / Agriculture</option><option>Health</option><option>Social Impact</option></select>
+<label>Sustainable Development Goal (SDG)</label>
+<select name="sdg"><option value="">चुनें</option><option>Quality Education</option><option>Clean Water & Sanitation</option><option>Affordable & Clean Energy</option><option>Good Health</option><option>Sustainable Cities</option><option>Climate Action</option><option>Zero Hunger / Agriculture</option><option>Gender Equality</option></select>
+<label>इस प्रोजेक्ट से मैं कौन-से कौशल सीख रहा/रही हूँ?</label>
+<div class="checks" id="nep">
+<label><input type="checkbox" value="Critical Thinking">Critical Thinking</label>
+<label><input type="checkbox" value="Creativity">Creativity</label>
+<label><input type="checkbox" value="Problem Solving">Problem Solving</label>
+<label><input type="checkbox" value="Experiential Learning">Experiential Learning</label>
+<label><input type="checkbox" value="Teamwork">Teamwork</label>
+<label><input type="checkbox" value="Coding / Computational Thinking">Computational Thinking</label>
+<label><input type="checkbox" value="Local Context / Vocational">Local & Vocational Skills</label>
+<label><input type="checkbox" value="Communication">Communication</label></div>
+<label>यदि मेरा प्रोजेक्ट सफल होता है, तो किसकी मदद होगी?</label><textarea name="benefit"></textarea>
+<label>मैं अपने छोटे प्रोजेक्ट को भविष्य में कितना बड़ा बनाना चाहता/चाहती हूँ?</label><textarea name="dream" placeholder="अपने सपने लिखें"></textarea>
+<label>क्या यह भविष्य में उत्पाद या व्यवसाय बन सकता है?</label><textarea name="business" placeholder="आपका विचार"></textarea></section>
+
+<section class="section card"><h2>9. Project Journey — मेरी प्रगति</h2>
+<label>वर्तमान स्थिति</label>
+<select name="stage" id="stage"><option>Idea</option><option>Design</option><option>Prototype</option><option>Testing</option><option>Improvement</option><option>School Exhibition</option></select>
+<p class="sub" style="font-size:13px">Block/District, State और National Level का चयन केवल शिक्षक/मेंटर द्वारा किया जाता है।</p>
+<label>प्रदर्शनी / प्रमाणपत्र / उपलब्धि</label><textarea name="achievement" placeholder="केवल वास्तविक उपलब्धि होने पर भरें"></textarea></section>
+
+<div class="actions">
+<button type="submit" class="p" id="send">Submit My Project</button>
+<button type="button" class="s" onclick="window.print()">Print / Save as PDF</button>
+<button type="button" class="s" onclick="clearForm()">Clear Form</button>
+</div>
+<div class="msg" id="msg" role="status"></div>
+</form><section class="section card" id="track">
+<h2>Track My Project — मेरा प्रोजेक्ट कहाँ पहुँचा?</h2>
+<div class="grid"><input id="tid" placeholder="Project ID (e.g. INN-2026-0001-K4X9)"><button class="p" onclick="track()" style="margin:0">Check Status</button></div>
+<div class="ladder" id="ladder"></div><p id="tres" class="sub"></p>
+</section>
+
+
+<section class="card" id="guide"><h2 class="st">NEP 2020 • How this portal supports STEM/STEAM</h2>
+<p class="sub">The form follows a simple learning cycle: Discover → Imagine → Design → Build → Test → Team → Dream. It records problem solving, creativity, teamwork, coding and local/vocational skills so that each student has a verified project record.</p></section>
+
+<section class="card help" id="contact"><h2 class="st">Need help to find your dream project? / मदद चाहिए?</h2>
+<p>Contact STEM Trainer <b>Rizwan Ali</b>: <a href="https://khanriyazi.in" target="_blank" rel="noopener">khanriyazi.in</a><br><span class="sub">Idea review · Prototype guidance · Competition preparation</span></p></section>
+</main>
+<footer><div class="wrap"><b>Student Innovation Project Portal</b> · Mentor: Rizwan Ali · <a href="https://khanriyazi.in" target="_blank" rel="noopener">khanriyazi.in</a><br>Student data is used only for mentoring and project tracking. Keep your Project ID private.</div></footer>
+<script src="config.js"></script>
+<script>
+
+var STAGES=["Idea","Design","Prototype","Testing","Improvement","School Exhibition","Block/District Level","State Level","National Level"];
+var $=function(i){return document.getElementById(i)};
+function ladder(el,cur){
+  el.innerHTML=STAGES.map(function(s,i){
+    return '<span class="step'+(s===cur?' on':'')+'">'+(i+1)+'. '+s+'</span>';}).join('');
+}
+ladder($('ladderTop'),'');ladder($('ladder'),'');
+function show(t,c){var m=$('msg');m.textContent=t;m.className='msg '+c}
+function ready(){return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(APPS_SCRIPT_URL)}
+function urlHelp(){
+  if(/googleusercontent/.test(APPS_SCRIPT_URL))return 'config.js में गलत लिंक है। script.google.com/macros/s/.../exec वाला Web App URL डालें।';
+  return 'config.js में APPS_SCRIPT_URL को अपने सही Web App /exec लिंक से बदलें।';
+}
+
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!ready()){show(urlHelp(),'err');return}
+  var d={};
+  new FormData($('f')).forEach(function(v,k){d[k]=v});
+  d.nep=[].slice.call(document.querySelectorAll('#nep input:checked')).map(function(c){return c.value}).join(', ');
+  $('send').disabled=true;show('Saving…','ok');
+  // text/plain avoids CORS preflight with Apps Script
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+  .then(function(r){return r.json()})
+  .then(function(j){
+    if(j.ok){
+      show('Saved! आपकी Project ID: '+(j.id||'')+' — इसे सुरक्षित रखें।','ok');
+      $('tid').value=j.id||'';$('f').reset();
+    }else show(j.error||'Error','err');
+  })
+  .catch(function(){show('Network error. Apps Script deployment में Access: Anyone रखें और दोबारा कोशिश करें।','err')})
+  .finally(function(){$('send').disabled=false});
+});
+
+function track(){
+  var id=$('tid').value.trim();
+  if(!id||!ready()){$('tres').textContent=!id?'Project ID लिखें।':urlHelp();return}
+  $('tres').textContent='Checking…';
+  fetch(APPS_SCRIPT_URL+'?id='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){$('tres').textContent=j.error;ladder($('ladder'),'');return}
+    ladder($('ladder'),j.stage);
+    $('tres').textContent=j.name+' — '+(j.project||'Project')+' | Stage: '+j.stage+(j.feedback?' | Teacher: '+j.feedback:'');
+  }).catch(function(){$('tres').textContent='Network error.'});
+}
+
+function clearForm(){
+  if(confirm("क्या आप सभी भरी हुई जानकारी हटाना चाहते हैं?")){$('f').reset();$('msg').className='msg'}
+}
+</script><script>
+Object.keys(LOGOS).forEach(function(k){if(LOGOS[k]){var e=document.getElementById(k);e.innerHTML='';var i=new Image();i.src=LOGOS[k];i.alt='Logo';e.appendChild(i);e.style.border='0'}});
+var fsz=16;function fs(d){fsz=d===0?16:Math.min(22,Math.max(13,fsz+d*2));document.documentElement.style.setProperty('--fs',fsz+'px')}
+</script>
+</body>
+</html>
