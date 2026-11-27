@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Portal Debug Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 760px;
+            margin: 24px auto;
+            padding: 0 14px;
+            color: #202124
+        }
+
+        li {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #dadce0;
+            border-radius: 6px;
+            list-style: none
+        }
+
+        .ok {
+            border-left: 5px solid #137333
+        }
+
+        .bad {
+            border-left: 5px solid #c5221f;
+            background: #fce8e6
+        }
+
+        .wait {
+            border-left: 5px solid #f9ab00
+        }
+
+        small {
+            display: block;
+            color: #5f6368;
+            margin-top: 4px
+        }
+
+        code {
+            background: #f1f3f4;
+            padding: 1px 4px;
+            word-break: break-all
+        }
+    </style>
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <h2>Portal Debug Check</h2>
+    <p>Open this page on your live site (<code>.../debug.html</code>). Delete it when everything works.</p>
+    <ul id="out" style="padding:0"></ul>
+    <script>
+        var out = document.getElementById('out');
+        function row(t, ok, hint) {
+            var l = document.createElement('li'); l.className = ok === null ? 'wait' : ok ? 'ok' : 'bad';
+            l.textContent = (ok === null ? '⏳ ' : ok ? '✅ ' : '❌ ') + t;
+            if (hint && !ok) { var s = document.createElement('small'); s.textContent = 'Fix: ' + hint; l.appendChild(s) }
+            out.appendChild(l); return l
+        }
+        var U = typeof APPS_SCRIPT_URL === 'undefined' ? '' : APPS_SCRIPT_URL, S = typeof SHEET_URL === 'undefined' ? '' : SHEET_URL;
+        row('config.js loaded in this browser', typeof APPS_SCRIPT_URL !== 'undefined', 'config.js is missing or not in the same folder as index.html.');
+        var valid = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(U);
+        row('APPS_SCRIPT_URL is a valid /exec link', valid, /googleusercontent/.test(U) ? 'You pasted a googleusercontent link. Use the script.google.com/.../exec link from Deploy > Manage deployments.' : 'Replace the placeholder in config.js on GitHub with your real /exec link, then commit.');
+        row('SHEET_URL is a Google Sheets link (button will show)', /^https:\/\/docs\.google\.com\/spreadsheets\//.test(S), 'Add the SHEET_URL line to config.js on GitHub (use the full config.js from chat).');
+        function note(t) { var l = row(t, null); return function (ok, hint) { l.remove(); row(t, ok, hint) } }
+        var a = note('Live config.js on GitHub matches what this browser loaded');
+        fetch('config.js?x=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(function (t) {
+            var live = t.indexOf('PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE') === -1 && t.indexOf('SHEET_URL') > -1;
+            a(live, 'GitHub still has an old config.js (placeholder or no SHEET_URL). Edit config.js on GitHub and Commit to main, wait 2 minutes, press Ctrl+Shift+R.')
+        }).catch(function () { a(false, 'config.js could not be fetched (404).') });
+        var b = note('index.html on GitHub has the Teacher button and loads config.js');
+        fetch('index.html?x=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(function (t) {
+            b(t.indexOf('sheetBtn') > -1 && t.indexOf('src="config.js"') > -1, 'Upload the newest index.html to GitHub (main branch) and commit.')
+        }).catch(function () { b(false, 'index.html could not be fetched.') });
+        var c = note('Apps Script backend answers (action=ping)');
+        if (!valid) { c(false, 'Fix the APPS_SCRIPT_URL first.') } else {
+            fetch(U + '?action=ping').then(r => r.json()).then(function (j) {
+                c(j && j.ok === true, 'Deployment must be: Execute as Me, Access Anyone, and a New version deployed after code changes.')
+            })
+                .catch(function () { c(false, 'No valid response. Set deployment access to Anyone, deploy a New version, and use the /exec link.') })
+        }
+    </script>
+</body>
+
+</html>
