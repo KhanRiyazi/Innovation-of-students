@@ -6,3 +6,7 @@ var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbSIL3qWFZiBzjQJ
 // 2) Logos: add image URLs (e.g. "logos/school.png") ONLY for logos you
 //    are officially permitted to use. Leave "" to show an empty slot.
 var LOGOS = { logoA: "", logoB: "", logoC: "", logoD: "" };
+
+// 3) Teacher data sheet button. Keep the Google Sheet sharing set to "Restricted"
+//    (only you). Set to "" to hide the button completely.
+var SHEET_URL = "https://docs.google.com/spreadsheets/d/1JpIqVVS7lo1jfQ2hxMw_z6YF5DC6l2FKcxXxYoLfuiw/edit?gid=204426687#gid=204426687";
